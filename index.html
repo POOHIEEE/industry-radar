@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src https://api.github.com https://huggingface.co; base-uri 'none'; form-action 'none'">
+<title>行业雷达 · 从资讯到实践</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="22" cy="22" r="17"/><circle cx="22" cy="22" r="10"/><path d="M22 22L36 8"/><circle cx="22" cy="22" r="2" fill="currentColor"/></svg>行业雷达</div>
+<button id="add">＋ 添加资讯</button></header>
+<nav id="nav" aria-label="栏目"></nav>
+<section id="overview">
+<div class="bar"><div><strong id="period"></strong><p id="status" role="status"></p></div>
+<button class="primary" id="refresh">获取最新</button></div>
+<label class="auto"><input id="auto" type="checkbox"> 每天打开时更新一次</label>
+</section>
+<p id="warning" role="alert"></p>
+<div class="bar tools"><input id="search" type="search" aria-label="搜索" placeholder="搜索标题、摘要或笔记">
+<select aria-label="筛选主题" id="topic"><option value="">全部主题</option></select></div>
+<h1 id="heading"></h1><div id="cards"></div>
+<footer><div>数据仅保存在当前浏览器。换设备、移动文件前请备份。</div>
+<div><button id="backup">导出备份</button><button id="restore">合并备份</button><input type="file" accept=".json" id="file" hidden></div>
+<details><summary>数据来源与使用说明</summary><p>第一次打开提供离线示例。点击获取最新或勾选更新后，浏览器直连 GitHub 搜索和 Hugging Face 每日论文，不上传你的笔记。按本批同源热度、主题与来源多样性选取至多三条。用途是规则建议，请自行核对原文。</p><p>下载的笔记可粘贴到飞书。实践库可复制试用说明或导出 Skill 草稿，需自行审阅和适配。程序不会安装项目或代你调用模型。</p></details></footer>
+</main>
+<dialog id="editor"><form id="edit"><div class="bar"><h2 id="editorTitle"></h2><button type="button" id="close" aria-label="关闭">×</button></div><div id="fields"></div><button type="submit" class="primary" id="save">保存</button></form></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="radar.js"></script><script src="app.js"></script>
+</body></html>
