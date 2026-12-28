@@ -226,46 +226,6 @@ function render(){
     cards.append(card(x,feed?rank:0))
   }
 }
-for (const t of TOPICS) $('topic').add(new Option(t.name,t.key))
-function render(){
-  const feed=view==='feed'
-  $('overview').hidden=!feed
-  $('nav').replaceChildren(...Object.entries(tabs).map(([k,name])=>{
-    const tab=button(name+(k==='feed'?'':' '+state[k].length),()=>select(k))
-    tab.setAttribute('aria-pressed',k===view)
-    return tab
-  }))
-  const raw=state.live.length?state.live:sample
-  const batch=judgeIndustry({items:raw.map(clean)})
-  $('period').textContent=(state.live.length?'最近获取 · '+state.stamp:'离线示例')+'　'+batch.items.length+' 条'
-  $('status').textContent=state.report||'先试用示例，或联网获取 GitHub 项目与每日论文。'
-  const list=feed?[...state.manual,...batch.items.filter(x=>!state.manual.some(m=>m.url===x.url))]:state[view]
-  const ranked = batch.items.filter(x=>!state.manual.some(m=>m.url===x.url)).slice(0,3)
-  const q=$('search').value.trim().toLowerCase()
-  const visible=list.map(x=>({...x,...(x.topic?{}:topicOf(x))})).filter(x=>
-    (!$('topic').value||x.topic===$('topic').value)&&[x.title,x.desc,x.note,x.hint,x.source].join(' ').toLowerCase().includes(q))
-  $('heading').textContent=feed?(q||$('topic').value?'筛选结果 · '+visible.length+' 条':state.manual.length?'我的添加 · '+state.manual.length+' 条':'本期精选 '+ranked.length+' 条'):(tabs[view]+' · '+visible.length+' 条')
-  const cards=$('cards')
-  cards.replaceChildren()
-  if(!visible.length)cards.append(node('p',q||$('topic').value?'没有匹配项，请换个关键词。':'从行业雷达选一条资讯，保存后会出现在这里。'))
-  let other=false, entered=false
-  for(const x of visible){
-    const rank=ranked.findIndex(v=>v.url===x.url)+1
-    if(feed&&!entered&&rank&&state.manual.length&&!q&&!$('topic').value){
-      cards.append(node('h1','本期精选 '+ranked.length+' 条'))
-      entered=true
-    }
-    if(feed&&!rank&&!other&&!state.manual.includes(x)&&!state.manual.some(m=>m.url===x.url)&&!q&&!$('topic').value){
-      cards.append(node('h1','本期其他内容'))
-      other=true
-    }
-    cards.append(card(x,feed?rank:0))
-  }
-}
-function topicOf(x){
-  const t=TOPICS.find(t=>t.re.test(x.text)) || TOPICS.at(-1)
-  return {topic:t.key,topicName:t.name}
-}
 $('search').oninput=$('topic').onchange=render
 $('backup').onclick=()=>download('industry-radar.json',JSON.stringify({version:1,manual:state.manual,knowledge:state.knowledge,practice:state.practice},null,2))
 $('restore').onclick=()=>$('file').click()
